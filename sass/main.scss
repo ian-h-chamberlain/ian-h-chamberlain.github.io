@@ -110,11 +110,19 @@ body {
 
   footer a {
     text-decoration: underline 1px !important;
-    text-underline-offset: 2px;
+    text-underline-offset: 2px !important;
   }
 
-  &.homepage #links #left a {
-    @include underline;
+  &.homepage {
+    --homepage-line-height: 1.5;
+
+    #links #left a {
+      @include underline;
+    }
+
+    #info #text {
+      gap: 0;
+    }
   }
 
   section#info #bio {
@@ -161,6 +169,10 @@ body {
     .links a {
       @include underline;
     }
+
+    .more {
+      display: flex;
+    }
   }
 
   :not(pre) > code {
@@ -185,7 +197,6 @@ body {
     h3 + h4 {
       margin-top: 0;
     }
-
 
     // Normally you'd probably have a :not(href) selector here to avoid styling
     // internal links the same way, but I don't think I actually have any internal
